@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /></head>
+<h1>Instrumentation Results for core_algo_mex</h1>
+<h2>Summary</h2>
+<p>To re-create this report:</p>
+<pre>  showInstrumentationResults core_algo_mex -proposeFL -defaultDT numerictype(1,32)</pre>
+
+<p>MEX-function name:</p>
+<pre>core_algo_mex</pre>
+<p>Timestamp:</p>
+<pre>Sun Aug 17 21:59:49 2025</pre>
+<p>To open this report from the MATLAB command line:</p>
+<pre> web('-browser','C:\Users\ideapad GAMING\Desktop\training\adi\FFT\MATLAB_code\instrumentation\core_algo_mex\html\printable.html')</pre>
+
+
+<h2>Function core_algo </h2>
+
+<pre>
+function [X] = core_algo(x,T,W0_8,W1_8,W2_8,W3_8)
+%EE = complex(zeros(1,2,'like',T.b2_y));
+%EO = complex(zeros(1,2,'like',T.b2_y));
+%OE = complex(zeros(1,2,'like',T.b2_y));
+%OO = complex(zeros(1,2,'like',T.b2_y));
+
+%E = complex(zeros(1,4,'like',T.b4_y));
+%O = complex(zeros(1,4,'like',T.b4_y));
+
+X = complex(zeros(1,8));
+
+EE=butterfly2([x(1), x(5)],T);
+EO=butterfly2([x(3), x(7)],T);
+OE=butterfly2([x(2), x(6)],T);
+OO=butterfly2([x(4), x(8)],T);
+
+E=butterfly4([EE,EO],W0_8,W2_8,T);
+O=butterfly4([OE,OO],W0_8,W2_8,T);
+
+X=butterfly8([E,O],W0_8,W1_8, W2_8,W3_8,T);
+end
+</pre>
+<table style="border-collapse: collapse; border: solid;" border="1">
+<caption><b>Logged Variables for core_algo</b></caption>
+<tr><th>Variable</th><th>Type</th><th>Size</th><th>Class</th><th>Complex</th><th>Proposed<br>Signedness</th><th>Proposed<br>WL</th><th>Proposed<br>FL</th><th>Always<br>Whole Number</th><th>SimMin</th><th>SimMax</th></tr>
+<tr><td><code>E</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;4</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>25</code></td><td><code>No</code></td><td><code>-55.871829986572266</code></td><td><code>53.96497344970703</code></td></tr>
+<tr><td><code>EE</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;2</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>26</code></td><td><code>No</code></td><td><code>-30.428382873535156</code></td><td><code>30.651508331298828</code></td></tr>
+<tr><td><code>EO</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;2</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>26</code></td><td><code>No</code></td><td><code>-31.24712371826172</code></td><td><code>31.882335662841797</code></td></tr>
+<tr><td><code>O</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;4</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>25</code></td><td><code>No</code></td><td><code>-49.391136169433594</code></td><td><code>52.557186126708984</code></td></tr>
+<tr><td><code>OE</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;2</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>26</code></td><td><code>No</code></td><td><code>-30.967805862426758</code></td><td><code>30.508934020996094</code></td></tr>
+<tr><td><code>OO</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;2</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>26</code></td><td><code>No</code></td><td><code>-30.18436622619629</code></td><td><code>29.383407592773438</code></td></tr>
+<tr><td><code>W0_8</code></td><td><code>Input</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>double</code></td><td><code>No</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>0</code></td><td><code><b>Yes</b></code></td><td><code>1</code></td><td><code>1</code></td></tr>
+<tr><td><code>W1_8</code></td><td><code>Input</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>31</code></td><td><code>No</code></td><td><code>-0.7071</code></td><td><code>0.7071</code></td></tr>
+<tr><td><code>W2_8</code></td><td><code>Input</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>0</code></td><td><code><b>Yes</b></code></td><td><code>-1</code></td><td><code>0</code></td></tr>
+<tr><td><code>W3_8</code></td><td><code>Input</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>31</code></td><td><code>No</code></td><td><code>-0.7071</code></td><td><code>-0.7071</code></td></tr>
+<tr><td><code>X</code></td><td><code>Output</code></td><td><code>1&nbsp;x&nbsp;8</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>24</code></td><td><code>No</code></td><td><code>-91.06381225585938</code></td><td><code>86.61512756347656</code></td></tr>
+<tr><td><code>x</code></td><td><code>Input</code></td><td><code>1&nbsp;x&nbsp;8</code></td><td><code>single</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>27</code></td><td><code>No</code></td><td><code>-15.996339797973633</code></td><td><code>15.995753288269043</code></td></tr>
+</table>
+
+<h2>Function butterfly2 </h2>
+
+<pre>
+function [b2_y] = butterfly2(b2_x,T)
+b2_y = complex(zeros(1,2));
+b2_y(1)=cast(b2_x(1) + b2_x(2),'like',T.b2_y);
+b2_y(2)=cast(b2_x(1) - b2_x(2),'like',T.b2_y);
+
+end
+</pre>
+<table style="border-collapse: collapse; border: solid;" border="1">
+<caption><b>Logged Variables for butterfly2</b></caption>
+<tr><th>Variable</th><th>Type</th><th>Size</th><th>Class</th><th>Complex</th><th>Proposed<br>Signedness</th><th>Proposed<br>WL</th><th>Proposed<br>FL</th><th>Always<br>Whole Number</th><th>SimMin</th><th>SimMax</th></tr>
+<tr><td><code>b2_x</code></td><td><code>Input</code></td><td><code>1&nbsp;x&nbsp;2</code></td><td><code>single</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>27</code></td><td><code>No</code></td><td><code>-15.996339797973633</code></td><td><code>15.995753288269043</code></td></tr>
+<tr><td><code>b2_y</code></td><td><code>Output</code></td><td><code>1&nbsp;x&nbsp;2</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>26</code></td><td><code>No</code></td><td><code>-31.24712371826172</code></td><td><code>31.882335662841797</code></td></tr>
+</table>
+
+<h2>Function butterfly4 </h2>
+
+<pre>
+function [b4_y] = butterfly4(b4_x, W_down1,W_down2,T)
+
+%{
+             ___________
+  x_up2  -> |           | ->y_up2
+  x_up1  -> |           | ->y_up1
+  x_down1-> |           | ->y_down1 (W_down1)
+  x_down2-> |___________| ->y_down2 (W_down2)
+%}
+
+mult4_1=cast(W_down1*b4_x(3),'like',T.mult4_1);
+mult4_2=cast(W_down2*b4_x(4),'like',T.mult4_2);
+
+b4_y =complex(zeros(1,4));
+b4_y(1)=cast(b4_x(1) + mult4_1,'like',T.b4_y);
+b4_y(2)=cast(b4_x(2) + mult4_2,'like',T.b4_y);
+
+b4_y(3)=cast(b4_x(1) - mult4_1,'like',T.b4_y);
+b4_y(4)=cast(b4_x(2) - mult4_2,'like',T.b4_y);
+end
+</pre>
+<table style="border-collapse: collapse; border: solid;" border="1">
+<caption><b>Logged Variables for butterfly4</b></caption>
+<tr><th>Variable</th><th>Type</th><th>Size</th><th>Class</th><th>Complex</th><th>Proposed<br>Signedness</th><th>Proposed<br>WL</th><th>Proposed<br>FL</th><th>Always<br>Whole Number</th><th>SimMin</th><th>SimMax</th></tr>
+<tr><td><code>W_down1</code></td><td><code>Input</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>double</code></td><td><code>No</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>0</code></td><td><code><b>Yes</b></code></td><td><code>1</code></td><td><code>1</code></td></tr>
+<tr><td><code>W_down2</code></td><td><code>Input</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>0</code></td><td><code><b>Yes</b></code></td><td><code>-1</code></td><td><code>0</code></td></tr>
+<tr><td><code>b4_x</code></td><td><code>Input</code></td><td><code>1&nbsp;x&nbsp;4</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>26</code></td><td><code>No</code></td><td><code>-31.24712371826172</code></td><td><code>31.882335662841797</code></td></tr>
+<tr><td><code>b4_y</code></td><td><code>Output</code></td><td><code>1&nbsp;x&nbsp;4</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>25</code></td><td><code>No</code></td><td><code>-55.871829986572266</code></td><td><code>53.96497344970703</code></td></tr>
+<tr><td><code>mult4_1</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>single</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>26</code></td><td><code>No</code></td><td><code>-29.499452590942383</code></td><td><code>31.882335662841797</code></td></tr>
+<tr><td><code>mult4_2</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>single</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>26</code></td><td><code>No</code></td><td><code>-31.24712371826172</code></td><td><code>30.02324676513672</code></td></tr>
+</table>
+
+<h2>Function butterfly8 </h2>
+
+<pre>
+function [X] = butterfly8(b8_x, W_down1,W_down2, W_down3,W_down4,T)
+
+%{
+             ___________
+  x_up4  -> |           | ->X_up4
+  x_up3  -> |           | ->X_up3
+  x_up2  -> |           | ->X_up2
+  x_up1  -> |           | ->X_up1
+  x_down1-> |           | ->X_down1 (W_down1)
+  x_down2-> |           | ->X_down2 (W_down2)
+  x_down3-> |           | ->X_down3 (W_down3)
+  x_down4-> |___________| ->X_down4 (W_down4)
+%}
+
+mult8_1=cast(W_down1*b8_x(5),'like',T.mult8_1);
+mult8_2=cast(W_down2*b8_x(6),'like',T.mult8_2);
+mult8_3=cast(W_down3*b8_x(7),'like',T.mult8_3);
+mult8_4=cast(W_down4*b8_x(8),'like',T.mult8_4);
+
+X =complex(zeros(1,8));
+X(1)= cast(b8_x(1) + mult8_1,'like',T.X);
+X(2)= cast(b8_x(2) + mult8_2,'like',T.X);
+X(3)= cast(b8_x(3) + mult8_3,'like',T.X);
+X(4)= cast(b8_x(4) + mult8_4,'like',T.X);
+
+X(5)= cast(b8_x(1) - mult8_1,'like',T.X);
+X(6)= cast(b8_x(2) - mult8_2,'like',T.X);
+X(7)= cast(b8_x(3) - mult8_3,'like',T.X);
+X(8)= cast(b8_x(4) - mult8_4,'like',T.X);
+
+
+
+end
+</pre>
+<table style="border-collapse: collapse; border: solid;" border="1">
+<caption><b>Logged Variables for butterfly8</b></caption>
+<tr><th>Variable</th><th>Type</th><th>Size</th><th>Class</th><th>Complex</th><th>Proposed<br>Signedness</th><th>Proposed<br>WL</th><th>Proposed<br>FL</th><th>Always<br>Whole Number</th><th>SimMin</th><th>SimMax</th></tr>
+<tr><td><code>W_down1</code></td><td><code>Input</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>double</code></td><td><code>No</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>0</code></td><td><code><b>Yes</b></code></td><td><code>1</code></td><td><code>1</code></td></tr>
+<tr><td><code>W_down2</code></td><td><code>Input</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>31</code></td><td><code>No</code></td><td><code>-0.7071</code></td><td><code>0.7071</code></td></tr>
+<tr><td><code>W_down3</code></td><td><code>Input</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>0</code></td><td><code><b>Yes</b></code></td><td><code>-1</code></td><td><code>0</code></td></tr>
+<tr><td><code>W_down4</code></td><td><code>Input</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>31</code></td><td><code>No</code></td><td><code>-0.7071</code></td><td><code>-0.7071</code></td></tr>
+<tr><td><code>X</code></td><td><code>Output</code></td><td><code>1&nbsp;x&nbsp;8</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>24</code></td><td><code>No</code></td><td><code>-91.06381225585938</code></td><td><code>86.61512756347656</code></td></tr>
+<tr><td><code>b8_x</code></td><td><code>Input</code></td><td><code>1&nbsp;x&nbsp;8</code></td><td><code>double</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>25</code></td><td><code>No</code></td><td><code>-55.871829986572266</code></td><td><code>53.96497344970703</code></td></tr>
+<tr><td><code>mult8_1</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>single</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>25</code></td><td><code>No</code></td><td><code>-46.492835998535156</code></td><td><code>36.654136657714844</code></td></tr>
+<tr><td><code>mult8_2</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>single</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>25</code></td><td><code>No</code></td><td><code>-60.993499755859375</code></td><td><code>53.04893493652344</code></td></tr>
+<tr><td><code>mult8_3</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>single</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>25</code></td><td><code>No</code></td><td><code>-44.35621643066406</code></td><td><code>49.391136169433594</code></td></tr>
+<tr><td><code>mult8_4</code></td><td><code>Local</code></td><td><code>1&nbsp;x&nbsp;1</code></td><td><code>single</code></td><td><code>Yes</code></td><td><code>Signed</code></td><td><code>32</code></td><td><code>25</code></td><td><code>No</code></td><td><code>-42.84608459472656</code></td><td><code>54.32118606567383</code></td></tr>
+</table>
+</html>
